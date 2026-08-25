@@ -1,0 +1,41 @@
+defaults:
+  - base
+  - _self_
+
+policy:
+  _target_: algos.DSP_DP.DSP_DP
+  image_encoder:
+    _target_: algos.vision_image.obs_encoder.ImageObsEncoder
+    shape_meta: ${task.shape_meta}
+    rgb_model:
+      _target_: diffusion_policy.model.vision.model_getter.get_resnet
+      name: resnet18
+      weights: null
+    resize_shape: null
+    crop_shape: 0.8  # null
+    random_crop: true
+    use_group_norm: true
+    share_rgb_model: false
+    imagenet_norm: true
+    use_color_jitter: false
+    color_jitter_params:
+      brightness: 0.3
+      contrast: 0.4
+      saturation: 0.5
+      hue: 0.08
+    transforms:
+      - type: RandomResizedCrop
+        scale: [ 0.75, 1.0 ]
+        ratio: [ 0.75, 1.33 ]
+        crop_prob: 1.0
+
+  action_dim: ${task.shape_meta.action.shape[0]}
+  action_chunk: ${algo.skill_block_size}
+  n_obs_steps: ${task.n_obs_steps}
+  obs_feature_dim: 512
+  all_obs_dim: ${eval:'${algo.obs_embed}+${task.shape_meta.obs.agent_pos.shape[0]}*${task.n_obs_steps}'}
+
+name: DSP_RoboTwin
+
+
+

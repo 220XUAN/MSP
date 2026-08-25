@@ -1,0 +1,35 @@
+
+suite_name: libero
+benchmark_name: LIBERO_OBJECT
+
+horizon: 300
+
+shape_meta:
+  action_dim: 7
+  qpos_dim: 9
+
+dataset:
+  _target_: datasets.LiberoEngine.build_libero_engine
+  dataset_path: /home/xuan/dataset/LBP_libero/libero_object
+  img_size: 224 # processor
+  recursive_step: 4
+  rec_plan_coef: 0.5 # dataloader
+  stage: ${stage}
+  chunk_length: ${algo.skill_block_size}
+  batch_size: ${train_data_set.batch_size}
+  num_workers: ${train_data_set.num_workers} # dataloader
+  shuffle: True
+  pin_mem: ${train_data_set.pin_memory}
+  drop_last: True # dataloader
+  world_size: 1
+  global_rank: 0 # dataloader
+  use_ac: True # agent
+  action_step_ac: 8
+  action_chunk: 12
+
+train_set:
+  bs_vae: 256
+  ep_vae: 600
+
+  bs_scale: 64
+  ep_scale: 200

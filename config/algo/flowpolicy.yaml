@@ -1,0 +1,65 @@
+defaults:
+  - task: default_task_14_3D
+
+name: train_flowpolicy
+
+task_name: ${task.name}
+shape_meta: ${task.shape_meta}
+exp_name: ${task.benchmark_name}
+
+horizon: 8
+n_obs_steps: 2
+n_action_steps: 6
+n_latency_steps: 0
+dataset_obs_steps: ${n_obs_steps}
+keypoint_visible_rate: 1.0
+obs_as_global_cond: True
+
+policy:
+  _target_: algos.flowpolicy.FlowPolicy
+  use_point_crop: true
+  condition_type: film
+  use_down_condition: true
+  use_mid_condition: true
+  use_up_condition: true
+  
+  diffusion_step_embed_dim: 128
+  down_dims:
+  - 256     # 256
+  - 512    # 512
+  - 1024    # 1024
+  crop_shape:
+  - 84
+  - 84
+  encoder_output_dim: 64
+  horizon: ${horizon}
+  kernel_size: 5
+  n_action_steps: ${n_action_steps}
+  n_groups: 8
+  n_obs_steps: ${n_obs_steps}
+  obs_as_global_cond: true
+  shape_meta: ${shape_meta}
+
+  use_pc_color: false
+  pointnet_type: "mlp"
+
+  image_encoder:
+    _target_: algos.vision_image.obs_encoder3d.DP3Encoder
+    observation_space: ${task.shape_meta}
+    out_channel: ${algo.encoder_output_dim}
+    pointcloud_encoder_cfg:
+      in_channels: 3
+      out_channels: ${algo.encoder_output_dim}
+      use_layernorm: true
+      final_norm: layernorm # layernorm, none
+      normal_channel: false
+    use_pc_color: true # for Stack Blocks set true
+    pointnet_type: "pointnet"
+
+  pointcloud_encoder_cfg:
+    in_channels: 3
+    out_channels: ${policy.encoder_output_dim}
+    use_layernorm: true
+    final_norm: layernorm # layernorm, none
+    normal_channel: false
+

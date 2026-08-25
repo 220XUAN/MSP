@@ -1,0 +1,8 @@
+latent_action_dim: 16
+
+skill_block_size: 16 # this is input sequence length to encoder
+downsample_factor: 4
+action_horizon: 6 # how many predicted actions to execute
+
+obs_embed: 1024
+

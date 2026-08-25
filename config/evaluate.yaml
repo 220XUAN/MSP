@@ -1,0 +1,26 @@
+defaults:
+  - task: libero_long
+  - algo: MSP
+  - _self_
+
+train_data_set:
+  batch_size: 128
+  num_workers: 8
+  pin_memory: true
+
+training:
+  n_epoch_iters: 0
+  use_tqdm: true
+  do_profile: false
+  resume: false
+  load_obs: false
+
+exp_name: final #
+variant_name: flow_vae
+seed: 42
+device: cuda:0
+stage: 1 # 0 - action_vae, 1 - MSP
+output_prefix: ./experiments
+make_unique_experiment_dir: true
+
+checkpoint_path: /home/xuan/PycharmProjects/MSP/check_point/flow_scale/libero/libero_long/multitask_model_epoch_000200.pth

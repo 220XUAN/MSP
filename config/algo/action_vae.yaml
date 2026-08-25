@@ -1,0 +1,32 @@
+defaults:
+  - base
+  - _self_
+
+policy:
+  _target_: algos.MSP.Action_VAE
+  autoencoder:
+    _target_: algos.vae.vae.ActionVAE # SkillVAE  ActionVAE VAE
+    action_dim: ${task.shape_meta.action_dim}
+    encoder_dim: 128
+    decoder_dim: 128
+    skill_block_size: ${algo.skill_block_size}
+    downsample_factor: ${algo.downsample_factor}
+    attn_pdrop: 0.1
+    use_causal_encoder: True
+    use_causal_decoder: True
+    encoder_heads: 2
+    encoder_layers: 2
+    decoder_heads: 4
+    decoder_layers: 4
+#    before_latent_dim: 4
+    latent_dim: ${algo.latent_action_dim}
+    kl_weight: 1e-6
+
+  action_dim: ${task.shape_meta.action_dim}
+  action_chunk: ${algo.skill_block_size}
+
+name: Action_VAE
+lr: 0.0003
+weight_decay: 0.0001
+
+

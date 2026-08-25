@@ -1,0 +1,84 @@
+defaults:
+  - task: default_task_14_3D # libero_goal pusht_image default_task_14
+  - algo: DSP_RoboTwin_3D # MSP MSP_DP MSP_RoboTwin
+  - _self_
+
+# 1: set task and algo
+# 2: set dataset patch
+# 3: set stage
+# 4: if stage == 1 ,set checkpoint_path
+
+# torchrun --nproc_per_node=2 --master_port=29500 train_ddp.py
+# set the path to your data and experiments directories
+output_prefix: ./experiments
+name: ${task.suite_name}
+exp_name: ${stage} #action_vae flow_scale
+variant_name: null
+seed: 42
+device: cuda:0
+stage: 1 # 0 - action_vae, 1 - MSP
+make_unique_experiment_dir: true # if true, it will create unique experiment directories with name run_00X within that experiment directory, use when debugging
+
+checkpoint_path: null
+
+train_data_set:
+  batch_size: ${when:${eq:${stage}, 0}, ${task.train_set.bs_vae}, ${task.train_set.bs_scale}}
+  num_workers: 8
+  pin_memory: true
+
+training:
+  n_epoch_iters: ${when:${eq:${stage}, 0},${task.train_set.ep_vae},${task.train_set.ep_scale}}
+  save_interval: 100
+  sample_every: 10
+  log_interval: 100
+  grad_clip: 50.
+  lr_scheduler: cosine
+  use_tqdm: true
+  tqdm_interval_sec: 1
+  save_all_checkpoints: true
+  debug: false
+
+optimizer:
+  _target_: torch.optim.AdamW
+  betas:
+  - 0.95
+  - 0.999
+  eps: 1.0e-08
+  lr: 3e-4
+  weight_decay: 0
+
+dataloader:
+  batch_size: ${when:${eq:${stage}, 0}, ${task.train_set.bs_vae}, ${task.train_set.bs_scale}} # 128 64
+  num_workers: 8
+  persistent_workers: false
+  pin_memory: true
+  shuffle: true
+  drop_last: True
+
+dataset_obs_steps: 2
+
+val_dataloader:
+  batch_size: ${when:${eq:${stage}, 0}, ${task.train_set.bs_vae}, ${task.train_set.bs_scale}} # 128 64
+  num_workers: 8
+  persistent_workers: false
+  pin_memory: true
+  shuffle: false
+  drop_last: True
+
+rollout:
+  enabled: false # true false
+  interval: 1
+  rollouts_per_env: 5
+  max_episode_length: ${task.horizon}
+  n_video: 0
+  num_parallel_envs: 5
+
+logging:
+  log_interval: 50
+  group: null
+  # mode: online # set logging.mode=disabled to disable wandb
+  project: MSP_RoboTwin_3D # TODO: change this to your wandb project name
+  resume: true
+  save_code: true
+
+

@@ -1,0 +1,32 @@
+defaults:
+  - base
+  - _self_
+
+encoder_output_dim: 128 # dual 128, raw 64
+
+policy:
+  _target_: algos.DSP_3D.DSP3D
+
+  image_encoder:
+    _target_: algos.vision_image.obs_encoder3d.DP3Encoder
+    observation_space: ${task.shape_meta}
+    out_channel: ${algo.encoder_output_dim}
+    pointcloud_encoder_cfg:
+      in_channels: 3
+      out_channels: ${algo.encoder_output_dim}
+      use_layernorm: true
+      final_norm: layernorm # layernorm, none
+      normal_channel: false
+    use_pc_color: false
+    pointnet_type: "pointnet"
+
+  action_dim: ${task.shape_meta.action.shape[0]}
+  action_chunk: ${algo.skill_block_size}
+  n_action_steps: ${task.n_action_steps}
+  n_obs_steps: ${task.n_obs_steps}
+  obs_feature_dim: 512
+
+name: DSP_RoboTwin_3D
+
+
+

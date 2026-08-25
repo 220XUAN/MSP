@@ -1,0 +1,16 @@
+# Basic experiment configuration
+policy_name: MSP
+algo: MSP_RoboTwin_3D #DSP_RoboTwin MSP_RoboTwin_3D DSP_RoboTwin_3D
+task_name: null
+task_config: null
+ckpt_setting: null
+seed: null
+instruction_type: unseen
+
+expert_data_num: 100
+checkpoint_num: 300 # set
+temporal_agg: false # set true or false
+action_steps: 31    # set DSP_3D=16
+head_camera_type: D435
+
+

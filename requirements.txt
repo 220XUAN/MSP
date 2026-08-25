@@ -1,0 +1,81 @@
+# Install order:
+# 1) conda create -n msp python=3.10.14
+# 2) conda activate msp
+# 3) python -m pip install torch==2.2.0 torchvision==0.17.0
+# 3) python -m pip install -r requirements.txt
+# 4）git clone https://github.com/2toinf/DecisionNCE.git
+#    cd DecisionNCE
+#    pip install -e .
+#    cd ..
+# 5）git clone https://github.com/Lifelong-Robot-Learning/LIBERO.git
+#    cd LIBERO
+#    python -m pip install -e .
+#    python setup.py develop
+
+
+
+# Kept from environment.yaml (excluding torch/torchvision because installed separately)
+# Keep torchaudio aligned with torch 2.2.0
+setuptools==78.1.1
+wheel==0.45.1
+torchaudio==2.2.0
+
+numpy==1.26.4
+scipy==1.13.1
+matplotlib==3.5.3
+pillow==11.2.1
+numba==0.60.0
+numcodecs==0.13.1
+zarr==2.18.3
+h5py==3.11.0
+triton==2.2.0
+timm==0.9.12
+einops==0.8.1
+einx==0.3.0
+ema-pytorch==0.5.2
+diffusers==0.28.0
+transformers==4.28.1
+safetensors==0.5.3
+mujoco==3.3.3
+gym==0.25.2
+gymnasium==1.2.0
+gym-notices==0.0.8
+robosuite==1.4.0
+robomimic==0.2.0
+glfw==2.9.0
+pyopengl==3.1.9
+evdev==1.9.2
+albumentations==1.4.18
+albucore==0.0.17
+opencv-python==4.6.0.66
+opencv-python-headless==4.11.0.86
+imageio==2.34.1
+imageio-ffmpeg==0.6.0
+scikit-image==0.25.2
+tqdm==4.66.4
+rich==13.7.1
+easydict==1.9
+omegaconf==2.3.0
+hydra-core==1.2.0
+gdown==5.2.0
+huggingface-hub==0.25.2
+wandb==0.13.1
+positional-encodings==6.0.3
+natsort==8.4.0
+networkx==3.4.2
+prettytable==3.16.0
+qpsolvers==4.7.1
+daqp==0.7.1
+mmengine==0.10.7
+swanlab==0.7.2
+pyinstrument==4.6.2
+moviepy==1.0.3
+bddl==1.0.1
+future==0.18.2
+dill==0.3.5.1
+pygame==2.1.2
+pymunk==6.2.1
+shapely==1.8.4
+requests==2.32.5
+cffi==1.15.1
+# av==10.0.0

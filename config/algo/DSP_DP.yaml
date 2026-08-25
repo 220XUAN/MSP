@@ -1,0 +1,31 @@
+defaults:
+  - base
+  - _self_
+
+policy:
+  _target_: algos.DSP_DP.DSP_DP
+  image_encoder:
+    _target_: diffusion_policy.model.vision.multi_image_obs_encoder.MultiImageObsEncoder
+    shape_meta: ${task.shape_meta}
+    rgb_model:
+      _target_: diffusion_policy.model.vision.model_getter.get_resnet
+      name: resnet18
+      weights: null
+    resize_shape: null
+    crop_shape: [ 76, 76 ]
+    # constant center crop
+    random_crop: True
+    use_group_norm: True
+    share_rgb_model: False
+    imagenet_norm: True
+
+  action_dim: ${task.shape_meta.action.shape[0]}
+  action_chunk: ${algo.skill_block_size}
+  n_obs_steps: ${task.n_obs_steps}
+  obs_feature_dim: 512
+  all_obs_dim: ${eval:'${algo.obs_embed}+${task.shape_meta.obs.agent_pos.shape[0]}*${task.n_obs_steps}'}
+
+name: MSP_DP
+
+
+

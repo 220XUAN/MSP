@@ -1,0 +1,58 @@
+suite_name: RoboTwin
+benchmark_name: lift_pot # lift_pot handover_block stack_blocks_two
+name: task_config
+
+horizon: 600
+
+action_horizon: 16
+n_action_steps: 8
+n_obs_steps: 2
+past_action_visible: false
+
+shape_meta: &shape_meta
+  # acceptable types: rgb, low_dim
+  obs:
+    point_cloud:
+      shape: [1024, 6]
+      type: point_cloud
+    agent_pos:
+      shape: [14]
+      type: low_dim
+  action:
+    shape: [14]
+
+env_runner:
+  _target_: diffusion_policy.env_runner.pusht_image_runner.PushTImageRunner
+  n_train: 6
+  n_train_vis: 2
+  train_start_seed: 0
+  n_test: 50
+  n_test_vis: 4
+  legacy_test: True
+  test_start_seed: 100000
+  max_steps: 300
+  n_obs_steps: ${task.n_obs_steps}
+  n_action_steps: ${task.n_action_steps}
+  fps: 10
+  past_action: ${task.past_action_visible}
+  n_envs: null
+
+dataset:
+  _target_: datasets.robot_image_dataset_amend_3D.RobotImageDataset
+  zarr_path: /home/xuan/Simulation/RoboTwin_3D/policy/MSP/data/move_can_pot-demo_clean-50.zarr
+  horizon: ${task.action_horizon}
+  pad_before: ${eval:'${task.n_obs_steps}-1'}
+  pad_after: ${eval:'${task.n_action_steps}-1'}
+  seed: 42
+  val_ratio: 0.02
+  max_train_episodes: null
+  key_first_k:
+    point_cloud: ${when:${eq:${stage}, 0}, 0, ${task.n_obs_steps}} # ${task.n_obs_steps}
+    state: ${task.n_obs_steps}
+
+train_set:
+  bs_vae: 256
+  ep_vae: 610
+
+  bs_scale: 32 # 32 64
+  ep_scale: 303
