@@ -82,3 +82,11 @@ bash eval.sh \
 ## Project
 
 For more details, please visit the [MSP Project Page](https://220xuan.github.io/msp-policy/).
+
+## Acknowledgements
+
+Our code is based on:
+
+1. LBP: https://github.com/Dstate/LBP
+2. Diffusion Policy: https://github.com/real-stanford/diffusion_policy
+3. RoboTwin: https://github.com/RoboTwin-Platform/RoboTwin
